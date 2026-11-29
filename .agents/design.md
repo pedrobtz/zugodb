@@ -1091,7 +1091,13 @@ any of them.
   dynamic typing and its own dialect, so it gives up the columnar speed
   and the DuckDB shape that §5.1 is built on. SlothDB stays; if the aim
   were only a small engine that packages extend, SQLite would be the
-  lower risk.
+  lower risk. *Rayforce, looked at on 2026-11-29:* a columnar engine in
+  C, MIT-licensed, actively developed and released, but with no SQL
+  (its language is Rayfall, a Lisp) and no Windows CI. It would need a
+  SQL front end and a planner, so it is set aside as zugodb's core and
+  proposed as a package of its own,
+  [RFC 0082](https://github.com/pedrobtz/packages/pull/244).
+  Ideas taken from it for the engine are in libzugodb's design §10.
 
 - **D12 (maintainer, 2026-11-18).** The engine becomes a project of its
   own, and the package takes a new name.
@@ -1159,6 +1165,8 @@ any of them.
   for upstream? `dbplyr` and `DBI::dbAppendTable` work without them;
   `params =` does not.
 - **Q4.** Implement `memory_limit` in the fork, since the field exists?
+  A first step, counting the engine's memory, is
+  [libzugodb#70](https://github.com/pedrobtz/libzugodb/issues/70).
 - **Q5.** Is SlothDB's SQL close enough to DuckDB's that `dbplyr`'s
   DuckDB translations can be reused through `sql_translation()`?
 - **Q6.** Can a query be cancelled? The executor's thread pool must
@@ -1169,7 +1177,13 @@ any of them.
   on the calling thread. Adding one means a patch in every operator
   loop of a 14,573-line planner, outside D1's budget for v0.1.0. So an
   interrupt waits for the query to finish; Stage 3 has nothing to wire
-  and the documentation stage's README says so.
+  and the documentation stage's README says so. *Worth reopening
+  (2026-11-29):* queries run on the calling thread, and every pipeline
+  pulls its input from a few sources, so one check per chunk where a
+  source produces its output could cover the input side of every
+  query.
+  [libzugodb#69](https://github.com/pedrobtz/libzugodb/issues/69) has
+  the proposal. This answer stands until the maintainer takes it up.
 - **Q7.** Should `zuslothdb` refuse to open a database file written by a
   different engine commit, rather than trust the magic number?
   **Decided 2026-11-18 (maintainer): a format version, not the commit.**
