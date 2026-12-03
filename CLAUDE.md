@@ -203,7 +203,7 @@ UTC slot: `R-CMD-check.yaml` (plus Windows R-devel in the full profile),
 `assurance.yaml` (`ungated-jobs: fail`), `platforms.yaml` (runs
 `tools/ci/platform.sh` on macOS, Windows and Ubuntu), `native-checks.yaml`
 (sanitizers, valgrind, LTO, rchk, analyzers, cran-special),
-`gctorture.yaml` (wide step on pull requests, step 20 daily), `vendor.yaml`
+`gctorture.yaml` (wide step on pull requests, step 100 daily), `vendor.yaml`
 and `vendor-upstream.yaml`. The roadmap marks Stages 1, 2, 3, 5.1, 5.2,
 6, 7, 8 and 10 `full`, besides the three closing stages.
 

@@ -1062,7 +1062,7 @@ on the default branch's code is fixed.
 **Exit criteria.**
 
 - A full-profile run green on the pull request, a dispatched one green
-  on the merge commit, and a dispatched step-20 gctorture run green on
+  on the merge commit, and a dispatched step-100 gctorture run green on
   the pull request's last commit.
 
 **Design.** [§13](design.md#13-acceptance-criteria-for-v010).
